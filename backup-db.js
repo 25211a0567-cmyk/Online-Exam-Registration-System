@@ -1,0 +1,15 @@
+require('dotenv').config();
+const { spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+const dir = path.resolve(process.env.BACKUP_DIR || './backups');
+fs.mkdirSync(dir, { recursive: true });
+const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+const output = path.join(dir, `examease-${stamp}.sql`);
+const args = ['--host=' + (process.env.DB_HOST || '127.0.0.1'), '--port=' + (process.env.DB_PORT || 3306), '--user=' + (process.env.DB_USER || 'root'), '--single-transaction', '--routines', '--triggers', process.env.DB_NAME || 'examease'];
+const child = spawn('mysqldump', args, { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, MYSQL_PWD: process.env.DB_PASSWORD || '' } });
+const out = fs.createWriteStream(output, { mode: 0o600 });
+let error = '';
+child.stdout.pipe(out); child.stderr.on('data', chunk => error += chunk.toString());
+child.on('error', err => { console.error('Could not run mysqldump. Install MySQL client tools and ensure mysqldump is on PATH.', err.message); process.exitCode = 1; });
+child.on('close', code => { out.close(); if (code === 0) console.log('Database backup created:', output); else { fs.rmSync(output, { force: true }); console.error('Backup failed:', error || `mysqldump exited with ${code}`); process.exitCode = 1; } });

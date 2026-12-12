@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exam registration portal for students.">
+  <title>ExamEase | Exam Registration Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ExamEase home">
+      <span class="brand-mark">E</span>
+      <span>Exam<span class="brand-light">Ease</span></span>
+    </a>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#register">Register</a>
+      <a href="#registrations">My registrations</a>
+    </nav>
+    <div class="account-actions"><span id="accountLabel" class="account-label"></span><a id="loginLink" class="top-cta" href="login.html">Student / Admin login ↗</a><button id="logoutButton" class="top-cta" type="button" hidden>Log out</button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> STUDENT EXAM PORTAL</div>
+        <h1>Your next step<br>starts <span>here.</span></h1>
+        <p class="hero-text">A simpler way to register for examinations. Choose your exam, enter your details, and keep your registration information in one place.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#register">Start registration <span>→</span></a>
+          <a class="text-link" href="#registrations">View registrations ↓</a>
+        </div>
+        <div class="hero-note"><span class="check-icon">✓</span> Quick registration · Clear status · Student friendly</div>
+      </div>
+      <div class="hero-art" aria-label="Abstract illustration of an exam checklist">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-card">
+          <div class="art-card-top"><span class="mini-label">EXAM CHECKLIST</span><span class="status-pill">READY</span></div>
+          <div class="paper-title">Registration<br>overview</div>
+          <div class="paper-row"><span class="paper-check">✓</span><div><b>Student details</b><small>Information added</small></div></div>
+          <div class="paper-row"><span class="paper-check">✓</span><div><b>Exam selection</b><small>Choose your paper</small></div></div>
+          <div class="paper-row"><span class="paper-empty"></span><div><b>Confirmation</b><small>Review before submitting</small></div></div>
+          <div class="paper-progress"><span></span></div>
+          <small class="progress-caption">YOU'RE IN CONTROL OF YOUR NEXT STEP</small>
+        </div>
+        <div class="floating-chip chip-top"><span>✦</span> Easy to use</div>
+        <div class="floating-chip chip-bottom"><span>✓</span> Registration tracker</div>
+        <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Portal features">
+      <div class="stat"><span class="stat-icon lavender">01</span><div><b>Simple process</b><small>Clear steps to register</small></div></div>
+      <div class="stat"><span class="stat-icon mint">02</span><div><b>Exam choices</b><small>Pick the exam you need</small></div></div>
+      <div class="stat"><span class="stat-icon peach">03</span><div><b>Saved locally</b><small>View saved registrations</small></div></div>
+    </section>
+
+    <section class="content-grid" id="register">
+      <div class="section-intro">
+        <div class="eyebrow">LET'S GET STARTED</div>
+        <h2>Exam registration</h2>
+        <p>Fill in your student details and select an examination. Fields marked with <span class="required">*</span> are required.</p>
+        <div class="help-card">
+          <div class="help-icon">?</div>
+          <div><b>Before you submit</b><p>Check your email, student ID, and selected exam. Sign in to submit registrations securely to the ExamEase server.</p></div>
+        </div>
+      </div>
+
+      <form id="registrationForm" class="form-card">
+        <div class="form-heading"><div><span class="step-label">STEP 01</span><h3>Student information</h3></div><span class="form-symbol">✎</span></div>
+        <div class="field-grid">
+          <label>Full name <span class="required">*</span><input id="fullName" name="fullName" type="text" placeholder="e.g. Sai Kumar" required minlength="2" autocomplete="name"></label>
+          <label>Student ID <span class="required">*</span><input id="studentId" name="studentId" type="text" placeholder="e.g. 23A91A0501" required></label>
+          <label>Email address <span class="required">*</span><input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+          <label>Phone number <span class="required">*</span><input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required inputmode="numeric"></label>
+          <label>Department <span class="required">*</span>
+            <select id="department" name="department" required>
+              <option value="">Select department</option><option>Computer Science & Engineering</option><option>Information Technology</option><option>Artificial Intelligence & ML</option><option>Electronics & Communication</option><option>Electrical & Electronics</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Other</option>
+            </select>
+          </label>
+          <label>Year of study <span class="required">*</span>
+            <select id="year" name="year" required><option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select>
+          </label>
+        </div>
+        <div class="form-divider"></div>
+        <div class="form-heading"><div><span class="step-label">STEP 02</span><h3>Choose your examination</h3></div><span class="form-symbol">▤</span></div>
+        <div class="field-grid">
+          <label class="full-width">Examination <span class="required">*</span>
+            <select id="exam" name="exam" required>
+              <option value="">Select examination</option>
+              <option value="Mid-Semester Examination">Mid-Semester Examination</option>
+              <option value="End-Semester Examination">End-Semester Examination</option>
+              <option value="Supplementary Examination">Supplementary Examination</option>
+              <option value="Practical / Lab Examination">Practical / Lab Examination</option>
+              <option value="Model Examination">Model Examination</option>
+            </select>
+          </label>
+          <label>Semester <span class="required">*</span>
+            <select id="semester" name="semester" required><option value="">Select semester</option><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select>
+          </label>
+          <label>Exam session <span class="required">*</span>
+            <select id="session" name="session" required><option value="">Select session</option><option>November / December</option><option>April / May</option><option>June / July</option><option>Special session</option></select>
+          </label>
+        </div>
+        <label class="consent"><input id="confirmDetails" type="checkbox" required><span>I confirm that the information provided above is correct.</span></label>
+        <div class="form-actions"><button type="reset" class="button button-secondary">Clear form</button><button type="submit" class="button button-primary">Submit registration <span>→</span></button></div>
+        <p class="form-footnote"><span>🔒</span> Your registration is sent securely to the ExamEase backend.</p>
+      </form>
+    </section>
+
+    <section class="registrations-section" id="registrations">
+      <div class="registrations-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>My registrations</h2><p>Your registrations are loaded from the server.</p></div><button id="clearAll" class="button button-secondary small-button" type="button">Clear all</button></div>
+      <div id="registrationList" class="registration-list"></div>
+      <div id="emptyState" class="empty-state"><div class="empty-illustration">▤</div><h3>No registrations yet</h3><p>Once you submit the form, your registration details will appear here.</p><a href="#register" class="text-link">Register for an exam →</a></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">E</span><span>Exam<span class="brand-light">Ease</span></span></a><p>Designed to make exam registration simpler.</p><span class="footer-tag">STUDENT PORTAL · DEMO PROJECT</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="successDialog" class="success-dialog">
+    <div class="success-check">✓</div><div class="eyebrow">REGISTRATION COMPLETE</div><h2>You're all set!</h2><p>Your exam registration has been saved successfully.</p><div class="reference-box"><span>REFERENCE NUMBER</span><b id="referenceNumber">EX-000000</b></div><button id="dialogClose" class="button button-primary button-full" type="button">Done</button>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
