@@ -1,6 +1,4 @@
 # Online-Exam-Registration-System
-Online Exam Registration System Project
-Online Exam Registration System
 
 An online platform for student registration, authentication, and examination management.
 
